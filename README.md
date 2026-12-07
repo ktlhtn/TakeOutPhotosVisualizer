@@ -8,6 +8,7 @@ conda env create -f environment.yml
 conda activate photo_timeline
 
 ### Index data to sqlite
+#### NOTE: The indexing uses the filename for storing the datetime information. If the parser cannot store the datetime correctly, the the files will have a constant datetime information. The unparsed files will be exported to "unparsed_files.txt". That information can then be used to add new regex rules, if needed.
 python index_photos.py \
     --photos "/path/to/Google Photos" \
     --db photos.db
